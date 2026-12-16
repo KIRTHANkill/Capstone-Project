@@ -8,7 +8,7 @@ DROP TABLE IF EXISTS agents;
 DROP TABLE IF EXISTS plans;
 
 CREATE TABLE plans (
-    plan_id TEXT PRIMARY KEY,
+    plan_id TEXT PRIMARY KEY NOT NULL,
     plan_name TEXT NOT NULL UNIQUE,
     line TEXT NOT NULL CHECK (line IN ('mobile', 'broadband')),
     monthly_price_inr INTEGER NOT NULL CHECK (monthly_price_inr > 0),
@@ -16,7 +16,7 @@ CREATE TABLE plans (
 );
 
 CREATE TABLE agents (
-    agent_id TEXT PRIMARY KEY,
+    agent_id TEXT PRIMARY KEY NOT NULL,
     agent_name TEXT NOT NULL,
     city TEXT NOT NULL,
     hours_before REAL NOT NULL CHECK (hours_before >= 0),
@@ -24,7 +24,7 @@ CREATE TABLE agents (
 );
 
 CREATE TABLE subscribers (
-    subscriber_id TEXT PRIMARY KEY,
+    subscriber_id TEXT PRIMARY KEY NOT NULL,
     name TEXT NOT NULL,
     phone TEXT NOT NULL UNIQUE,
     city TEXT NOT NULL,
@@ -44,7 +44,7 @@ CREATE TABLE subscribers (
 );
 
 CREATE TABLE tickets (
-    ticket_id TEXT PRIMARY KEY,
+    ticket_id TEXT PRIMARY KEY NOT NULL,
     subscriber_id TEXT NOT NULL REFERENCES subscribers (subscriber_id),
     created_at TEXT NOT NULL,
     category TEXT NOT NULL CHECK (

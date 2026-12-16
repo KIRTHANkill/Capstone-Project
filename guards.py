@@ -14,7 +14,7 @@ DATA_DIR = BASE_DIR / "data"
 OUTPUTS_DIR = BASE_DIR / "outputs"
 
 MAX_LENGTH = 300
-REPEATED_CHAR_RE = re.compile(r"(.)\1{7,}")
+REPEATED_CHAR_RE = re.compile(r"(.)\1{7,}", re.DOTALL)
 
 
 def guard(text: str) -> str:

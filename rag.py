@@ -171,7 +171,7 @@ def _score_grid_row(
 
         gold_id = str(row.gold_article_id)
         if gold_id:
-            if answer in article_texts[gold_id]:
+            if bool(answer) and answer in article_texts[gold_id]:
                 correct_answers += 1
             elif answer == FALLBACK:
                 over_refusals += 1

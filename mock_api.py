@@ -22,7 +22,7 @@ class MockTicketAPI:
     TOKEN = "demo-key"
 
     def __init__(self, path="data/ticket_store.json"):
-        with open(path, "r", encoding="utf-8") as f:
+        with open(path, encoding="utf-8") as f:
             self.store = json.load(f)
         self.calls = 0
 

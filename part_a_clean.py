@@ -161,17 +161,21 @@ def clean_subscribers(
         if col != "cancellation_reason":
             df[col] = df[col].where(~df[col].isin(MISSING_TOKENS), pd.NA)
 
-    # Step iii: canonicalize names, 10-digit phones, contract tokens, and cities.
-    df["name"] = df["name"].astype(str).str.title()
-    df["phone"] = df["phone"].astype(str).map(lambda value: re.sub(r"\D", "", value)[-10:])
-    df["contract"] = (
+    # Step iii: canonicalize names, 10-digit phones, contract tokens, and cities cleanly without coercing NA to "nan".
+    df["name"] = df["name"].where(df["name"].isna(), df["name"].astype(str).str.title())
+    df["phone"] = df["phone"].where(
+        df["phone"].isna(),
+        df["phone"].map(lambda value: re.sub(r"\D", "", str(value))[-10:] if pd.notna(value) else pd.NA),
+    )
+    df["contract"] = df["contract"].where(
+        df["contract"].isna(),
         df["contract"]
         .astype(str)
         .str.lower()
         .str.replace(" ", "-", regex=False)
-        .replace({"mnth-to-month": "month-to-month"})
+        .replace({"mnth-to-month": "month-to-month"}),
     )
-    df["city"] = df["city"].astype(str).str.title()
+    df["city"] = df["city"].where(df["city"].isna(), df["city"].astype(str).str.title())
 
     # Step iv: drop exact duplicates first, then keep latest last_updated (later file row on ties).
     before_exact = len(df)
