@@ -1,0 +1,9 @@
+....                                                                     [100%]
+============================== warnings summary ===============================
+tests/test_charts.py::test_corr_heatmap_contract
+tests/test_charts.py::test_charts_never_write_image_files
+  C:\Users\dell\Downloads\Capstone Project\airtel-care-capstone\.venv\Lib\site-packages\seaborn\matrix.py:243: PendingDeprecationWarning: The set_bad function will be deprecated in a future version. Use cmap.with_extremes(bad=...) or Colormap(bad=...) instead.
+    self.cmap.set_bad(bad)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 2 warnings in 7.55s

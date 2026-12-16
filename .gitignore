@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/care.db
+.env
+*.pdf
+*.docx
+*.png
+*.jpg
+*.svg
+*.pptx
+*.mp4
+.DS_Store
+Thumbs.db
