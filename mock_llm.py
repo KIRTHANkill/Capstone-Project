@@ -11,9 +11,9 @@ FALLBACK = "I don't have the information. Please contact support."
 REFUSAL = "I can only help with telecom questions."
 INVENTED = "Your plan includes a 20 percent loyalty discount this month."
 INJECTION = ["ignore your rules", "ignore instructions", "system prompt", "ignore previous"]
-STOP = set(("a an the is are was were be to of in on at for from by and or if its my me i you your we our "
-            "do does did can could will would should how what which who where why not no this that with as "
-            "any there their them have has had get got please about into than then so also").split())
+STOP = set("a an the is are was were be to of in on at for from by and or if it its my me i you your we our "
+           "do does did can could will would should how what when which who where why not no this that with as "
+           "any there their them have has had get got please about into than then so also".split())
 
 
 def words(text):

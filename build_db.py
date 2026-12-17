@@ -98,11 +98,11 @@ def _load_tables(con: sqlite3.Connection) -> dict[str, int]:
             """
             INSERT INTO subscribers (
                 subscriber_id, name, phone, city, plan_id, contract,
-                tenure_months, monthly_charges_inr, total_billed_inr,
-                support_calls_30d, autopay, signup_date, last_updated,
+                tenure_months, monthly_charges_inr,
+                support_calls_30d, autopay, signup_date,
                 cancellation_reason, retention_offer_declined, churned
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             [
                 (
@@ -114,11 +114,9 @@ def _load_tables(con: sqlite3.Connection) -> dict[str, int]:
                     r["contract"],
                     int(r["tenure_months"]),
                     int(r["monthly_charges_inr"]),
-                    int(r["total_billed_inr"]),
                     int(r["support_calls_30d"]),
                     AUTOPAY_MAP[r["autopay"]],
                     _null_if_empty(r["signup_date"]),
-                    r["last_updated"],
                     _null_if_empty(r["cancellation_reason"]),
                     int(r["retention_offer_declined"]),
                     int(r["churned"]),
@@ -183,12 +181,12 @@ def _insert_dummy_subscriber(
         """
         INSERT INTO subscribers (
             subscriber_id, name, phone, city, plan_id, contract,
-            tenure_months, monthly_charges_inr, total_billed_inr,
-            support_calls_30d, autopay, signup_date, last_updated,
+            tenure_months, monthly_charges_inr,
+            support_calls_30d, autopay, signup_date,
             cancellation_reason, retention_offer_declined, churned
         )
-        VALUES (?, ?, ?, 'Delhi', ?, 'month-to-month', 12, 299, 3588, 0, 1,
-                '2025-01-01', '2026-10-31', NULL, 0, 0)
+        VALUES (?, ?, ?, 'Delhi', ?, 'month-to-month', 12, 299, 0, 1,
+                '2025-01-01', NULL, 0, 0)
         """,
         (subscriber_id, name, phone, plan_id),
     )
@@ -266,14 +264,14 @@ def run_constraint_tests(con: sqlite3.Connection) -> pd.DataFrame:
             """
             INSERT INTO subscribers (
                 subscriber_id, name, phone, city, plan_id, contract,
-                tenure_months, monthly_charges_inr, total_billed_inr,
-                autopay, signup_date, last_updated,
+                tenure_months, monthly_charges_inr,
+                autopay, signup_date,
                 cancellation_reason, retention_offer_declined, churned
             )
             VALUES (
                 'S9996', 'Test Defaults', '+91-9999999996', 'Delhi', 'P01',
-                'month-to-month', 6, 299, 1794, 0,
-                '2026-04-01', '2026-10-31', NULL, 0, 0
+                'month-to-month', 6, 299, 0,
+                '2026-04-01', NULL, 0, 0
             )
             """
         )

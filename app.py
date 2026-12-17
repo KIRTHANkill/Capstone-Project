@@ -1746,7 +1746,7 @@ def _render_reports() -> None:
         st.markdown("#### Target Leakage Audit")
         flagged_n = int(leak_df["flagged"].sum())
         st.caption(
-            f"{flagged_n} post-outcome leakage features flagged (AUC > 0.85) and excluded before training."
+            f"{flagged_n} post-outcome leakage features flagged (AUC >= 0.90) and excluded before training."
         )
         leak_view = leak_df.rename(
             columns={

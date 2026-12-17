@@ -33,11 +33,9 @@ CREATE TABLE subscribers (
     contract TEXT NOT NULL CHECK (contract IN ('month-to-month', 'one-year', 'two-year')),
     tenure_months INTEGER NOT NULL CHECK (tenure_months >= 1 AND tenure_months <= 72),
     monthly_charges_inr INTEGER NOT NULL CHECK (monthly_charges_inr > 0),
-    total_billed_inr INTEGER NOT NULL CHECK (total_billed_inr >= 0),
     support_calls_30d INTEGER NOT NULL DEFAULT 0 CHECK (support_calls_30d >= 0),
     autopay INTEGER NOT NULL CHECK (autopay IN (0, 1)),
     signup_date TEXT,
-    last_updated TEXT NOT NULL,
     cancellation_reason TEXT,
     retention_offer_declined INTEGER NOT NULL CHECK (retention_offer_declined IN (0, 1)),
     churned INTEGER NOT NULL CHECK (churned IN (0, 1))
